@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn English with Oscar</title>
-<meta name="description" content="Friendly, structured British English lessons online with Oscar.">
+<meta id="meta-desc" name="description" content="Friendly, structured British English lessons online with Oscar.">
 <style>
 @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/poppins-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/poppins-latin-500-normal.woff2') format('woff2')}
@@ -14,6 +14,12 @@ body{margin:0;font-family:'Poppins',system-ui,sans-serif;color:#0B1B3D}
 *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;box-shadow:0 0 0 5px #C8102E}
+
+.flag{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:0;border:0;background:transparent;border-radius:10px;cursor:pointer;opacity:.55}
+.flag svg{display:block;border-radius:3px;box-shadow:0 0 0 1px #C9D3EE}
+.flag:hover{opacity:.9}
+.flag[aria-pressed="true"]{opacity:1}
+.flag[aria-pressed="true"] svg{box-shadow:0 0 0 2px #012169}
 </style>
 </head>
 <body>
@@ -26,11 +32,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <img src="logo.png" alt="" style="width: 44px; height: 44px; display: block">
         <span style="font-size: 17px; font-weight: 700; color: #012169">Learn English with Oscar</span>
       </a>
-      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
-        <a href="#about" style="font-size: 15px; font-weight: 500; color: #0B1B3D">About</a>
-        <a href="#lessons" style="font-size: 15px; font-weight: 500; color: #0B1B3D">Lessons</a>
-        <a href="#how" style="font-size: 15px; font-weight: 500; color: #0B1B3D">How it works</a>
-        <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 15px; font-weight: 600">Book a lesson</a>
+      <nav id="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+        <a href="#about" style="font-size: 15px; font-weight: 500; color: #0B1B3D"><span data-t="about">About</span></a>
+        <a href="#lessons" style="font-size: 15px; font-weight: 500; color: #0B1B3D"><span data-t="lessons">Lessons</span></a>
+        <a href="#how" style="font-size: 15px; font-weight: 500; color: #0B1B3D"><span data-t="how">How it works</span></a>
+        <div role="group" aria-label="Language" style="display: flex; align-items: center; gap: 4px">
+          <button type="button" id="lang-en" data-lang="en" aria-label="English" title="English" aria-pressed="true" class="flag"><svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true" preserveAspectRatio="none"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="13"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="8"/></svg></button>
+          <button type="button" id="lang-it" data-lang="it" aria-label="Italiano" title="Italiano" aria-pressed="false" class="flag"><svg viewBox="0 0 3 2" width="30" height="20" aria-hidden="true" preserveAspectRatio="none"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#FFFFFF"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+        </div>
+        <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 15px; font-weight: 600"><span data-t="book">Book a lesson</span></a>
       </nav>
     </div>
   </header>
@@ -41,16 +51,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <section style="width: 100%; background: #012169; color: #FFFFFF">
     <div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px">
       <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D3EE">Online British English lessons</div>
-        <h1 style="margin: 0; font-size: clamp(38px, 4.6vw, 56px); line-height: 1.1; font-weight: 700; color: #FFFFFF">Speak English with confidence.</h1>
-        <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.6; color: #DCE3F5">Friendly, structured British English lessons online. Learn at your own pace, with clear explanations and plenty of speaking practice.</p>
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D3EE"><span data-t="hero_eyebrow">Online British English lessons</span></div>
+        <h1 style="margin: 0; font-size: clamp(38px, 4.6vw, 56px); line-height: 1.1; font-weight: 700; color: #FFFFFF"><span data-t="hero_h1">Speak English with confidence.</span></h1>
+        <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.6; color: #DCE3F5"><span data-t="hero_p">Friendly, structured British English lessons online. Learn at your own pace, with clear explanations and plenty of speaking practice.</span></p>
         <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px">
-          <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 16px; font-weight: 600">Book a lesson</a>
-          <a href="#how" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; border: 2px solid #FFFFFF; color: #FFFFFF; font-size: 16px; font-weight: 600">See how it works</a>
+          <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 16px; font-weight: 600"><span data-t="book">Book a lesson</span></a>
+          <a href="#how" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; border: 2px solid #FFFFFF; color: #FFFFFF; font-size: 16px; font-weight: 600"><span data-t="hero_cta2">See how it works</span></a>
         </div>
       </div>
       <div style="flex: 0 1 400px; width: 100%; max-width: 400px">
-        <img src="logo.png" alt="Learn English with Oscar logo: a British flag in a navy circle" style="width: 100%; height: auto; display: block">
+        <img id="hero-logo" src="logo.png" alt="Learn English with Oscar logo: a British flag in a navy circle" style="width: 100%; height: auto; display: block">
       </div>
     </div>
   </section>
@@ -59,13 +69,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <!-- ABOUT -->
   <section id="about" style="width: 100%; background: #FFFFFF">
     <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
-      <img alt="Photo of Oscar" style="flex: 0 1 420px; width: 100%; max-width: 420px; aspect-ratio: 21 / 25; border-radius: 20px; display: block; min-width: 0; object-fit: cover" src="oscar-photo.png">
+      <img id="oscar-photo" alt="Photo of Oscar" style="flex: 0 1 420px; width: 100%; max-width: 420px; aspect-ratio: 21 / 25; border-radius: 20px; display: block; min-width: 0; object-fit: cover" src="oscar-photo.png">
       <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">About</div>
-        <h2 style="margin: 0 0 4px; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169">Hi, I'm Oscar.</h2>
-        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B">I'm a language consultant with over ten years of professional experience in teaching English and Italian, interpreting, translation and editing. I teach learners of all ages and levels, and I have worked with clients in tourism, politics, food production and aviation.</p>
-        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B">I studied TESOL and Linguistics at Manchester Metropolitan University (Bachelor's and Master's) and I hold the Certificate in English Language Teaching to Adults. I have taught at language schools in Italy, prepared students for exams from Pre-A1 to C2, trained teachers and worked as an examiner.</p>
-        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B">I care about clear communication and about helping every learner enjoy the process.</p>
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E"><span data-t="about">About</span></div>
+        <h2 style="margin: 0 0 4px; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169"><span data-t="about_h2">Hi, I'm Oscar.</span></h2>
+        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B"><span data-t="about_p1">I'm a language consultant with over ten years of professional experience in teaching English and Italian, interpreting, translation and editing. I teach learners of all ages and levels, and I have worked with clients in tourism, politics, food production and aviation.</span></p>
+        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B"><span data-t="about_p2">I studied TESOL and Linguistics at Manchester Metropolitan University (Bachelor's and Master's) and I hold the Certificate in English Language Teaching to Adults. I have taught at language schools in Italy, prepared students for exams from Pre-A1 to C2, trained teachers and worked as an examiner.</span></p>
+        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B"><span data-t="about_p3">I care about clear communication and about helping every learner enjoy the process.</span></p>
         <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
           <li style="display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; color: #0B1B3D">
             <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #C8102E; display: flex; align-items: center; justify-content: center">
@@ -77,13 +87,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #C8102E; display: flex; align-items: center; justify-content: center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
             </span>
-            Over ten years of teaching experience
+            <span data-t="about_li2">Over ten years of teaching experience</span>
           </li>
           <li style="display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; color: #0B1B3D">
             <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #C8102E; display: flex; align-items: center; justify-content: center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
             </span>
-            Interpreting, translation and proofreading
+            <span data-t="about_li3">Interpreting, translation and proofreading</span>
           </li>
         </ul>
       </div>
@@ -94,31 +104,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <section id="lessons" style="width: 100%; background: #F3F5FA">
     <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
-        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Lessons</div>
-        <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169">Lessons that fit you</h2>
-        <p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #3B4A6B">Choose the format that works for your level, your goals and your schedule.</p>
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E"><span data-t="lessons">Lessons</span></div>
+        <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169"><span data-t="lessons_h2">Lessons that fit you</span></h2>
+        <p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #3B4A6B"><span data-t="lessons_p">Choose the format that works for your level, your goals and your schedule.</span></p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 24px">
         <div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F4; border-top: 4px solid #012169; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
           <div style="width: 48px; height: 48px; border-radius: 50%; background: #012169; display: flex; align-items: center; justify-content: center; margin-bottom: 8px">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
           </div>
-          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169">One-to-one lessons</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B">Personal lessons planned around your level and goals, so every minute is useful to you.</p>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169"><span data-t="c1_h">One-to-one lessons</span></h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="c1_p">Personal lessons planned around your level and goals, so every minute is useful to you.</span></p>
         </div>
         <div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F4; border-top: 4px solid #012169; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
           <div style="width: 48px; height: 48px; border-radius: 50%; background: #012169; display: flex; align-items: center; justify-content: center; margin-bottom: 8px">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
           </div>
-          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169">Exam preparation</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B">Focused preparation for English language certifications, from Pre-A1 up to C2 level.</p>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169"><span data-t="c2_h">Exam preparation</span></h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="c2_p">Focused preparation for English language certifications, from Pre-A1 up to C2 level.</span></p>
         </div>
         <div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F4; border-top: 4px solid #012169; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
           <div style="width: 48px; height: 48px; border-radius: 50%; background: #012169; display: flex; align-items: center; justify-content: center; margin-bottom: 8px">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path></svg>
           </div>
-          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169">English for work</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B">Practical English for your job, including emails, meetings and professional communication.</p>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169"><span data-t="c3_h">English for work</span></h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="c3_p">Practical English for your job, including emails, meetings and professional communication.</span></p>
         </div>
       </div>
     </div>
@@ -128,24 +138,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <section id="how" style="width: 100%; background: #FFFFFF">
     <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
-        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">How it works</div>
-        <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169">Start in three simple steps</h2>
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E"><span data-t="how">How it works</span></div>
+        <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169"><span data-t="how_h2">Start in three simple steps</span></h2>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 40px 32px">
         <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
           <div style="width: 56px; height: 56px; border-radius: 50%; background: #C8102E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin-bottom: 6px">1</div>
-          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169">Get in touch</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B">Send me a message with your level and what you would like to achieve.</p>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169"><span data-t="s1_h">Get in touch</span></h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="s1_p">Send me a message with your level and what you would like to achieve.</span></p>
         </div>
         <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
           <div style="width: 56px; height: 56px; border-radius: 50%; background: #C8102E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin-bottom: 6px">2</div>
-          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169">Plan your lessons</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B">We choose lesson times that suit you and set clear goals together.</p>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169"><span data-t="s2_h">Plan your lessons</span></h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="s2_p">We choose lesson times that suit you and set clear goals together.</span></p>
         </div>
         <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
           <div style="width: 56px; height: 56px; border-radius: 50%; background: #C8102E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin-bottom: 6px">3</div>
-          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169">Start learning online</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B">Join from anywhere on a laptop, tablet or phone and start speaking.</p>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #012169"><span data-t="s3_h">Start learning online</span></h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="s3_p">Join from anywhere on a laptop, tablet or phone and start speaking.</span></p>
         </div>
       </div>
     </div>
@@ -155,15 +165,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <section id="contact" style="width: 100%; background: #012169; color: #FFFFFF">
     <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 56px">
       <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D3EE">Contact</div>
-        <h2 style="margin: 0; font-size: clamp(34px, 3.8vw, 48px); line-height: 1.12; font-weight: 700; color: #FFFFFF">Ready to start?</h2>
-        <p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.65; color: #DCE3F5">Tell me a little about your level and your goals, and I'll get back to you to arrange your first lesson.</p>
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D3EE"><span data-t="contact">Contact</span></div>
+        <h2 style="margin: 0; font-size: clamp(34px, 3.8vw, 48px); line-height: 1.12; font-weight: 700; color: #FFFFFF"><span data-t="contact_h2">Ready to start?</span></h2>
+        <p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.65; color: #DCE3F5"><span data-t="contact_p">Tell me a little about your level and your goals, and I'll get back to you to arrange your first lesson.</span></p>
       </div>
       <div style="flex: 1 1 400px; min-width: 0; max-width: 520px; background: #FFFFFF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px; color: #0B1B3D">
-        <h3 style="margin: 0; font-size: 24px; font-weight: 700; color: #012169">Send me a message</h3>
-        <p style="margin: 0 0 8px; font-size: 16px; line-height: 1.65; color: #3B4A6B">Email is the quickest way to book your first lesson. You can also message me on Instagram.</p>
-        <a href="mailto:learnenglishwithoscar1@gmail.com" style="display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 16px; font-weight: 600">Email me</a>
-        <a href="https://www.instagram.com/learnenglishwithoscar/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; border: 2px solid #012169; color: #012169; font-size: 16px; font-weight: 600">Message me on Instagram</a>
+        <h3 style="margin: 0; font-size: 24px; font-weight: 700; color: #012169"><span data-t="card_h">Send me a message</span></h3>
+        <p style="margin: 0 0 8px; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="card_p">Email is the quickest way to book your first lesson. You can also message me on Instagram.</span></p>
+        <a href="mailto:learnenglishwithoscar1@gmail.com" style="display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 16px; font-weight: 600"><span data-t="email_btn">Email me</span></a>
+        <a href="https://www.instagram.com/learnenglishwithoscar/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; border: 2px solid #012169; color: #012169; font-size: 16px; font-weight: 600"><span data-t="ig_btn">Message me on Instagram</span></a>
         <div style="margin-top: 4px; font-size: 14px; line-height: 1.5; color: #3B4A6B; overflow-wrap: anywhere">learnenglishwithoscar1@gmail.com</div>
       </div>
     </div>
@@ -173,13 +183,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <!-- PRIVACY AND COOKIES -->
   <section id="privacy" style="width: 100%; background: #F3F5FA">
     <div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 20px">
-      <h2 style="margin: 0 0 4px; font-size: 28px; line-height: 1.2; font-weight: 700; color: #012169">Privacy and cookies</h2>
+      <h2 style="margin: 0 0 4px; font-size: 28px; line-height: 1.2; font-weight: 700; color: #012169"><span data-t="privacy">Privacy and cookies</span></h2>
       <div style="max-width: 760px; display: flex; flex-direction: column; gap: 16px">
-        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169">Cookies.</span> This website does not use cookies and has no analytics, advertising or tracking tools, so there is no cookie banner. Fonts and images are served from this website itself, not by third parties.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169">Who is responsible.</span> The data controller is Oscar Cesare Greco. You can contact me at learnenglishwithoscar1@gmail.com.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169">Your data.</span> This website has no forms. If you contact me by email or Instagram, I use your name, contact details and message only to reply and to arrange lessons, and I keep them only as long as needed for that. Email and Instagram are run by other companies, which handle your messages under their own privacy policies.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169">Server logs.</span> Like most websites, the hosting company (Tophost) automatically records technical data, such as your IP address, when a page is loaded. This is needed to run and protect the site.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169">Your rights.</span> You can ask me to access, correct or delete your data, or to stop using it, by email. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169" data-t="pv0_h">Cookies.</span> <span data-t="pv0_b">This website does not use cookies and has no analytics, advertising or tracking tools, so there is no cookie banner. Fonts and images are served from this website itself, not by third parties. The language is chosen from your browser settings or with the flags at the top, and your choice is not saved.</span></p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169" data-t="pv1_h">Who is responsible.</span> <span data-t="pv1_b">The data controller is Oscar Cesare Greco. You can contact me at learnenglishwithoscar1@gmail.com.</span></p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169" data-t="pv2_h">Your data.</span> <span data-t="pv2_b">This website has no forms. If you contact me by email or Instagram, I use your name, contact details and message only to reply and to arrange lessons, and I keep them only as long as needed for that. Email and Instagram are run by other companies, which handle your messages under their own privacy policies.</span></p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169" data-t="pv3_h">Server logs.</span> <span data-t="pv3_b">Like most websites, the hosting company (Tophost) automatically records technical data, such as your IP address, when a page is loaded. This is needed to run and protect the site.</span></p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3B4A6B"><span style="font-weight: 700; color: #012169" data-t="pv4_h">Your rights.</span> <span data-t="pv4_b">You can ask me to access, correct or delete your data, or to stop using it, by email. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it).</span></p>
       </div>
     </div>
   </section>
@@ -193,10 +203,89 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <img src="logo.png" alt="" style="width: 44px; height: 44px; display: block">
         <span style="font-size: 16px; font-weight: 600; color: #FFFFFF">Learn English with Oscar</span>
       </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px"><a href="#privacy" style="font-size: 14px; color: #B9C5E8; text-decoration: underline">Privacy and cookies</a><div style="font-size: 14px; color: #B9C5E8">© 2026 Learn English with Oscar. All rights reserved.</div></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px"><a href="#privacy" style="font-size: 14px; color: #B9C5E8; text-decoration: underline"><span data-t="privacy">Privacy and cookies</span></a><div style="font-size: 14px; color: #B9C5E8"><span data-t="rights">© 2026 Learn English with Oscar. All rights reserved.</span></div></div>
     </div>
   </footer>
 
 </div>
+<script>
+(function () {
+  var IT = {
+ "about": "Chi sono",
+ "lessons": "Lezioni",
+ "how": "Come funziona",
+ "book": "Prenota una lezione",
+ "hero_eyebrow": "Lezioni online di inglese britannico",
+ "hero_h1": "Parla inglese con sicurezza.",
+ "hero_p": "Lezioni online di inglese britannico, amichevoli e strutturate. Impara con i tuoi tempi, con spiegazioni chiare e tanta pratica di conversazione.",
+ "hero_cta2": "Scopri come funziona",
+ "about_h2": "Ciao, sono Oscar.",
+ "about_p1": "Sono un consulente linguistico con oltre dieci anni di esperienza professionale nell'insegnamento di inglese e italiano, nell'interpretariato, nella traduzione e nella revisione. Insegno a studenti di tutte le età e di tutti i livelli e ho lavorato con clienti nei settori del turismo, della politica, della produzione alimentare e dell'aviazione.",
+ "about_p2": "Ho studiato TESOL e Linguistica alla Manchester Metropolitan University (laurea triennale e magistrale) e ho conseguito il Certificate in English Language Teaching to Adults. Ho insegnato in scuole di lingue in Italia, preparato studenti agli esami dal livello Pre-A1 al C2, formato insegnanti e lavorato come esaminatore.",
+ "about_p3": "Mi sta a cuore comunicare in modo chiaro e aiutare ogni studente a godersi il percorso.",
+ "about_li2": "Oltre dieci anni di esperienza nell'insegnamento",
+ "about_li3": "Interpretariato, traduzione e revisione di testi",
+ "lessons_h2": "Lezioni su misura per te",
+ "lessons_p": "Scegli il formato più adatto al tuo livello, ai tuoi obiettivi e ai tuoi impegni.",
+ "c1_h": "Lezioni individuali",
+ "c1_p": "Lezioni personalizzate, pensate sul tuo livello e sui tuoi obiettivi, così ogni minuto è utile per te.",
+ "c2_h": "Preparazione agli esami",
+ "c2_p": "Preparazione mirata alle certificazioni di lingua inglese, dal livello Pre-A1 al C2.",
+ "c3_h": "Inglese per il lavoro",
+ "c3_p": "Inglese pratico per il tuo lavoro: email, riunioni e comunicazione professionale.",
+ "how_h2": "Inizia in tre semplici passi",
+ "s1_h": "Mettiti in contatto",
+ "s1_p": "Scrivimi indicando il tuo livello e cosa vorresti ottenere.",
+ "s2_h": "Organizza le lezioni",
+ "s2_p": "Scegliamo insieme gli orari più comodi per te e fissiamo obiettivi chiari.",
+ "s3_h": "Inizia a imparare online",
+ "s3_p": "Collegati da dove vuoi, con computer, tablet o telefono, e inizia a parlare.",
+ "contact": "Contatti",
+ "contact_h2": "Pronto a iniziare?",
+ "contact_p": "Raccontami qualcosa sul tuo livello e sui tuoi obiettivi: ti risponderò per fissare la tua prima lezione.",
+ "card_h": "Scrivimi un messaggio",
+ "card_p": "L'email è il modo più rapido per prenotare la prima lezione. Puoi anche scrivermi su Instagram.",
+ "email_btn": "Scrivimi per email",
+ "ig_btn": "Scrivimi su Instagram",
+ "privacy": "Privacy e cookie",
+ "rights": "© 2026 Learn English with Oscar. Tutti i diritti riservati.",
+ "pv0_h": "Cookie.",
+ "pv0_b": "Questo sito non utilizza cookie e non ha strumenti di analisi, pubblicità o tracciamento, quindi non c'è alcun banner dei cookie. I caratteri e le immagini sono forniti dal sito stesso, non da terze parti. La lingua viene scelta in base alle impostazioni del browser o con le bandiere in alto, e la tua scelta non viene salvata.",
+ "pv1_h": "Titolare del trattamento.",
+ "pv1_b": "Il titolare del trattamento è Oscar Cesare Greco. Puoi contattarmi all'indirizzo learnenglishwithoscar1@gmail.com.",
+ "pv2_h": "I tuoi dati.",
+ "pv2_b": "Questo sito non ha moduli. Se mi contatti via email o Instagram, uso il tuo nome, i tuoi recapiti e il tuo messaggio solo per risponderti e organizzare le lezioni, e li conservo solo per il tempo necessario. Email e Instagram sono gestiti da altre aziende, che trattano i tuoi messaggi secondo le proprie informative sulla privacy.",
+ "pv3_h": "Log del server.",
+ "pv3_b": "Come la maggior parte dei siti, la società di hosting (Tophost) registra automaticamente dati tecnici, come il tuo indirizzo IP, quando viene caricata una pagina. Questi dati servono per far funzionare e proteggere il sito.",
+ "pv4_h": "I tuoi diritti.",
+ "pv4_b": "Puoi chiedermi via email di accedere ai tuoi dati, correggerli, cancellarli o smettere di usarli. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (garanteprivacy.it)."
+};
+  var META = {
+    en: {title: document.title, desc: document.getElementById('meta-desc').getAttribute('content'),
+         logo: document.getElementById('hero-logo').alt, photo: document.getElementById('oscar-photo').alt, nav: 'Main'},
+    it: {title: 'Learn English with Oscar \u2013 Lezioni online di inglese britannico',
+         desc: 'Lezioni online di inglese britannico, amichevoli e strutturate, con Oscar.',
+         logo: 'Logo di Learn English with Oscar: una bandiera britannica in un cerchio blu', photo: 'Foto di Oscar', nav: 'Principale'}
+  };
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-t]'));
+  var EN = nodes.map(function (n) { return n.textContent; });
+  function setLang(l) {
+    nodes.forEach(function (n, i) { n.textContent = l === 'it' ? IT[n.getAttribute('data-t')] : EN[i]; });
+    var m = META[l];
+    document.documentElement.lang = l;
+    document.title = m.title;
+    document.getElementById('meta-desc').setAttribute('content', m.desc);
+    document.getElementById('hero-logo').alt = m.logo;
+    document.getElementById('oscar-photo').alt = m.photo;
+    document.getElementById('main-nav').setAttribute('aria-label', m.nav);
+    document.getElementById('lang-en').setAttribute('aria-pressed', String(l === 'en'));
+    document.getElementById('lang-it').setAttribute('aria-pressed', String(l === 'it'));
+  }
+  document.getElementById('lang-en').addEventListener('click', function () { setLang('en'); });
+  document.getElementById('lang-it').addEventListener('click', function () { setLang('it'); });
+  var pref = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+  if (pref.indexOf('it') === 0) setLang('it');
+})();
+</script>
 </body>
 </html>
