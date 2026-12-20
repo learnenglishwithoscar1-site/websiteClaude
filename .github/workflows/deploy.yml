@@ -28,6 +28,7 @@ jobs:
           protocol: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
           local-dir: ./site/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          log-level: verbose
 
       - name: Nothing uploaded yet
         if: ${{ env.FTP_SERVER == '' || env.FTP_SERVER_DIR == '' }}
