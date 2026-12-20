@@ -1,11 +1,13 @@
 name: Deploy to Tophost
 
+# Paused: runs only when started by hand (Actions > Run workflow).
+# After the first successful test the push trigger below will be switched on again:
+#   push:
+#     branches: [main]
+#     paths:
+#       - "site/**"
+#       - ".github/workflows/deploy.yml"
 on:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 jobs:

@@ -1,7 +1,9 @@
 # Learn English with Oscar website
 
-The `site/` folder is the website. Every change to `site/` on the `main` branch
-is uploaded to Tophost automatically by `.github/workflows/deploy.yml`.
+The `site/` folder is the website. Changes to `site/` are uploaded to Tophost by
+`.github/workflows/deploy.yml`. For now the upload only runs when started by hand
+(Actions > Run workflow); automatic uploads on every change will be switched on
+after the first successful test.
 
 ## One-time setup (GitHub secrets)
 
