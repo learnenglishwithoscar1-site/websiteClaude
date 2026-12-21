@@ -31,8 +31,21 @@ $branch = 'main';
 $subdir = 'site/';
 
 $docroot = realpath(__DIR__);                 // this file sits in htdocs
-$dataDir = __DIR__ . '/../deploy';            // state and log live outside the website
-if (!is_dir($dataDir)) { @mkdir($dataDir, 0755, true); }
+// Where the script keeps its notes (state, log, temporary download).
+// First choice: the "deploy" folder next to htdocs. Many shared hosts stop PHP from reaching
+// outside htdocs, so the fallback is a private folder inside htdocs (closed to visitors).
+$dataDir = null;
+$tried = [];
+foreach ([__DIR__ . '/../deploy', __DIR__ . '/_sync-data'] as $cand) {
+    $tried[] = $cand;
+    if (!@is_dir($cand)) { @mkdir($cand, 0755, true); }
+    if (@is_dir($cand) && @is_writable($cand)) { $dataDir = $cand; break; }
+}
+if ($dataDir !== null && strpos($dataDir, '_sync-data') !== false && !is_file($dataDir . '/.htaccess')) {
+    @file_put_contents($dataDir . '/.htaccess',
+        "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n");
+}
+if ($dataDir === null) { echo "ERROR: no writable folder for the updater's notes. Tried: " . implode(', ', $tried) . "\n"; exit(1); }
 $stateFile = $dataDir . '/state.json';
 $logFile   = $dataDir . '/sync.log';
 $tmpZip    = $dataDir . '/download.zip';
@@ -83,7 +96,6 @@ function http_get($url, $headers = [], $saveTo = null) {
     return [$status, $respHeaders, $body, $err];
 }
 
-if (!is_dir($dataDir) || !is_writable($dataDir)) { echo "ERROR: the deploy folder next to htdocs is missing or not writable.\n"; exit(1); }
 $lock = fopen($lockFile, 'c');
 if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo "Another update is running.\n"; exit(0); }
 foreach (['curl', 'zip'] as $ext) {
