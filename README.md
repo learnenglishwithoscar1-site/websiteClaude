@@ -28,6 +28,6 @@ and the workflow uploads it, usually within a minute or two.
 ## How the site gets updated (Tophost blocks GitHub's IP addresses)
 
 Uploading from GitHub Actions over FTP does not work, because Tophost's firewall blocks GitHub's addresses.
-Instead, `deploy/sync.php` runs on the Tophost server from a cron job. It asks GitHub if `main` has changed
-and, if so, downloads the `site/` folder and copies it into `htdocs`. See `deploy/` and the cron job in the hosting panel.
+Instead, `deploy/site-updater.php` sits in `htdocs` on the Tophost server and is opened every 10 minutes by an outside scheduler (cron-job.org; Tophost has no built-in cron). It asks GitHub if `main` has changed
+and, if so, downloads the `site/` folder and copies it into `htdocs`. The file in the repo has a placeholder key; the real key only lives in the copy on the server.
 The workflow in `.github/workflows/deploy.yml` is paused (manual start only).

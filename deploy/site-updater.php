@@ -2,29 +2,41 @@
 /*
  * Learn English with Oscar - website updater
  *
- * Runs on the Tophost server from a cron job. It asks GitHub whether the site
- * has changed and, if so, downloads the new files and copies them into htdocs.
+ * Lives in htdocs. An outside scheduler (cron-job.org) opens its web address
+ * every few minutes. The script asks GitHub whether the site has changed and,
+ * if so, downloads the new files and copies them into htdocs.
  * The server connects OUT to GitHub, so Tophost's block on GitHub's IP
  * addresses does not matter.
  *
  * Safety rules built in:
- *  - runs from the command line only (cannot be opened in a browser)
+ *  - only runs when the address contains the secret key set below
  *  - only copies files from the "site/" folder of the repository
  *  - only copies plain website file types (never .php or .htaccess)
  *  - never touches WordPress files or anything it did not put there itself
  */
 
-if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+// Secret key: the personal copy sent to the site owner has a real key here.
+$secret = 'PUT_YOUR_SECRET_KEY_HERE';
+$isCli = (PHP_SAPI === 'cli');
+if (!$isCli) {
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Cache-Control: no-store');
+    $given = isset($_GET['key']) ? (string) $_GET['key'] : '';
+    if ($secret === 'PUT_YOUR_SECRET_KEY_HERE' || !hash_equals($secret, $given)) { http_response_code(404); exit; }
+}
 
 $owner  = 'learnenglishwithoscar1-site';
 $repo   = 'websiteClaude';
 $branch = 'main';
 $subdir = 'site/';
 
-$docroot = realpath(__DIR__ . '/../htdocs');
-$stateFile = __DIR__ . '/state.json';
-$logFile   = __DIR__ . '/sync.log';
-$tmpZip    = __DIR__ . '/download.zip';
+$docroot = realpath(__DIR__);                 // this file sits in htdocs
+$dataDir = __DIR__ . '/../deploy';            // state and log live outside the website
+if (!is_dir($dataDir)) { @mkdir($dataDir, 0755, true); }
+$stateFile = $dataDir . '/state.json';
+$logFile   = $dataDir . '/sync.log';
+$tmpZip    = $dataDir . '/download.zip';
+$lockFile  = $dataDir . '/sync.lock';
 
 $allowed = ['html','css','js','png','jpg','jpeg','webp','svg','ico','gif','woff','woff2','txt','json','xml','webmanifest','pdf'];
 
@@ -71,7 +83,9 @@ function http_get($url, $headers = [], $saveTo = null) {
     return [$status, $respHeaders, $body, $err];
 }
 
-if (!$docroot || !is_dir($docroot)) { logmsg('ERROR: cannot find the htdocs folder next to this script.'); exit(1); }
+if (!is_dir($dataDir) || !is_writable($dataDir)) { echo "ERROR: the deploy folder next to htdocs is missing or not writable.\n"; exit(1); }
+$lock = fopen($lockFile, 'c');
+if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo "Another update is running.\n"; exit(0); }
 foreach (['curl', 'zip'] as $ext) {
     if (!extension_loaded($ext)) { logmsg("ERROR: PHP extension '$ext' is not available on this server."); exit(1); }
 }
@@ -82,13 +96,14 @@ $state = is_file($stateFile) ? (json_decode(file_get_contents($stateFile), true)
 $h = ['Accept: application/vnd.github.sha'];
 if (!empty($state['etag'])) { $h[] = 'If-None-Match: ' . $state['etag']; }
 list($status, $rh, $body, $err) = http_get("https://api.github.com/repos/$owner/$repo/commits/$branch", $h);
-if ($status === 304) { exit(0); }
+if ($status === 304) { echo "No change.\n"; exit(0); }
 if ($status !== 200) { logmsg("ERROR: could not reach GitHub (HTTP $status $err)."); exit(1); }
 $sha = trim($body);
 if (!preg_match('/^[0-9a-f]{40}$/', $sha)) { logmsg('ERROR: unexpected answer from GitHub.'); exit(1); }
 if (($state['sha'] ?? '') === $sha) {
     $state['etag'] = $rh['etag'] ?? ($state['etag'] ?? '');
     file_put_contents($stateFile, json_encode($state));
+    echo "No change.\n";
     exit(0);
 }
 
