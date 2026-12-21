@@ -24,3 +24,10 @@ Never write these values in a file or in a chat message.
 
 Ask Claude for the change. After you approve it, it is committed to `main`
 and the workflow uploads it, usually within a minute or two.
+
+## How the site gets updated (Tophost blocks GitHub's IP addresses)
+
+Uploading from GitHub Actions over FTP does not work, because Tophost's firewall blocks GitHub's addresses.
+Instead, `deploy/sync.php` runs on the Tophost server from a cron job. It asks GitHub if `main` has changed
+and, if so, downloads the `site/` folder and copies it into `htdocs`. See `deploy/` and the cron job in the hosting panel.
+The workflow in `.github/workflows/deploy.yml` is paused (manual start only).

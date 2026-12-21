@@ -1,13 +1,9 @@
 name: Deploy to Tophost
 
-# Deploys automatically whenever the site files change on main.
-# It can also be started by hand (Actions > Run workflow).
+# PAUSED: Tophost blocks GitHub's IP addresses, so uploading from GitHub over FTP does not work.
+# The site is updated by the pull script in /deploy on the server instead (see README).
+# This workflow can still be started by hand (Actions > Run workflow).
 on:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 jobs:
