@@ -63,8 +63,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <a href="#how" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; border: 2px solid #FFFFFF; color: #FFFFFF; font-size: 16px; font-weight: 600"><span data-t="hero_cta2">See how it works</span></a>
         </div>
       </div>
-      <div style="flex: 0 1 400px; width: 100%; max-width: 400px; align-self: flex-end; margin-bottom: -96px">
-        <img id="hero-photo" src="oscar-hero.png" alt="Photo of Oscar" style="width: 100%; height: auto; display: block">
+      <div style="flex: 0 1 400px; width: 100%; max-width: 400px">
+        <img id="hero-photo" src="oscar-photo.jpg" alt="Photo of Oscar" style="width: 100%; aspect-ratio: 21 / 25; height: auto; border-radius: 20px; display: block; object-fit: cover">
       </div>
     </div>
   </section>
@@ -72,9 +72,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- ABOUT -->
   <section id="about" style="width: 100%; background: #FFFFFF">
-    <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
-      <img id="oscar-photo" alt="Photo of Oscar" style="flex: 0 1 420px; width: 100%; max-width: 420px; aspect-ratio: 21 / 25; border-radius: 20px; display: block; min-width: 0; object-fit: cover" src="oscar-photo.jpg">
-      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 64px">
+      <div style="flex: 1 1 380px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 16px">
         <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E"><span data-t="about">About</span></div>
         <h2 style="margin: 0 0 4px; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169"><span data-t="about_h2">Hi, I'm Oscar.</span></h2>
         <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B"><span data-t="about_p1">I'm a language consultant with over ten years' professional experience in teaching English and Italian, interpreting, translation and editing. I teach learners of all ages and levels, and I have worked with clients in tourism, politics, food production and aviation.</span></p>
@@ -265,7 +264,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 };
   var META = {
     en: {title: document.title, desc: document.getElementById('meta-desc').getAttribute('content'),
-         photo: document.getElementById('oscar-photo').alt, nav: 'Main'},
+         photo: 'Photo of Oscar', nav: 'Main'},
     it: {title: 'Learn English with Oscar \u2013 Lezioni online di inglese britannico',
          desc: 'Lezioni online di inglese amichevoli e strutturate, con Oscar.',
          photo: 'Foto di Oscar', nav: 'Principale'}
@@ -279,7 +278,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     document.title = m.title;
     document.getElementById('meta-desc').setAttribute('content', m.desc);
     document.getElementById('hero-photo').alt = m.photo;
-    document.getElementById('oscar-photo').alt = m.photo;
     document.getElementById('main-nav').setAttribute('aria-label', m.nav);
     document.getElementById('lang-en').setAttribute('aria-pressed', String(l === 'en'));
     document.getElementById('lang-it').setAttribute('aria-pressed', String(l === 'it'));
