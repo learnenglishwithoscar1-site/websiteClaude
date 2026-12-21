@@ -63,8 +63,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <a href="#how" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; border: 2px solid #FFFFFF; color: #FFFFFF; font-size: 16px; font-weight: 600"><span data-t="hero_cta2">See how it works</span></a>
         </div>
       </div>
-      <div style="flex: 0 1 400px; width: 100%; max-width: 400px">
-        <img id="hero-logo" src="logo.png" alt="Learn English with Oscar logo: a British flag in a navy circle" style="width: 100%; height: auto; display: block">
+      <div style="flex: 0 1 400px; width: 100%; max-width: 400px; align-self: flex-end; margin-bottom: -96px">
+        <img id="hero-photo" src="oscar-hero.png" alt="Photo of Oscar" style="width: 100%; height: auto; display: block">
       </div>
     </div>
   </section>
@@ -265,10 +265,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 };
   var META = {
     en: {title: document.title, desc: document.getElementById('meta-desc').getAttribute('content'),
-         logo: document.getElementById('hero-logo').alt, photo: document.getElementById('oscar-photo').alt, nav: 'Main'},
+         photo: document.getElementById('oscar-photo').alt, nav: 'Main'},
     it: {title: 'Learn English with Oscar \u2013 Lezioni online di inglese britannico',
          desc: 'Lezioni online di inglese amichevoli e strutturate, con Oscar.',
-         logo: 'Logo di Learn English with Oscar: una bandiera britannica in un cerchio blu', photo: 'Foto di Oscar', nav: 'Principale'}
+         photo: 'Foto di Oscar', nav: 'Principale'}
   };
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-t]'));
   var EN = nodes.map(function (n) { return n.textContent; });
@@ -278,7 +278,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     document.documentElement.lang = l;
     document.title = m.title;
     document.getElementById('meta-desc').setAttribute('content', m.desc);
-    document.getElementById('hero-logo').alt = m.logo;
+    document.getElementById('hero-photo').alt = m.photo;
     document.getElementById('oscar-photo').alt = m.photo;
     document.getElementById('main-nav').setAttribute('aria-label', m.nav);
     document.getElementById('lang-en').setAttribute('aria-pressed', String(l === 'en'));
