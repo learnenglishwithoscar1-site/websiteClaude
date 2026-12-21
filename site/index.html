@@ -24,6 +24,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .flag:hover{opacity:.9}
 .flag[aria-pressed="true"]{opacity:1}
 .flag[aria-pressed="true"] svg{box-shadow:0 0 0 2px #012169}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+@media (max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -72,14 +74,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <!-- ABOUT -->
   <section id="about" style="width: 100%; background: #FFFFFF">
-    <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 64px">
-      <div style="flex: 1 1 380px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 16px">
-        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E"><span data-t="about">About</span></div>
+    <div class="about-grid" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px">
+      <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E"><span data-t="about_eyebrow">About the teacher</span></div>
         <h2 style="margin: 0 0 4px; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; color: #012169"><span data-t="about_h2">Hi, I'm Oscar.</span></h2>
         <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B"><span data-t="about_p1">I'm a language consultant with over ten years' professional experience in teaching English and Italian, interpreting, translation and editing. I teach learners of all ages and levels, and I have worked with clients in tourism, politics, food production and aviation.</span></p>
         <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B"><span data-t="about_p2">I studied TESOL and Linguistics at Manchester Metropolitan University (Bachelor's degree and Master's degree) and I hold the Certificate in English Language Teaching to Adults. I have taught at language schools in Italy, prepared students for exams from Pre-A1 to C2, trained teachers and worked as an examiner.</span></p>
         <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #3B4A6B"><span data-t="about_p3">I care about clear communication, independent learner strategies and about helping every learner enjoy the process.</span></p>
-        <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+      </div>
+      <img src="interview.jpg" alt="Oscar during a television interview" data-alt-it="Oscar durante un'intervista televisiva" style="width: 100%; height: auto; display: block; border-radius: 16px">
+      <div style="min-width: 0">
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
           <li style="display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; color: #0B1B3D">
             <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #C8102E; display: flex; align-items: center; justify-content: center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
@@ -100,6 +105,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           </li>
         </ul>
       </div>
+      <img src="collage.jpg" alt="A tie with a Union Jack pin, the Manchester Metropolitan University logo and hands writing on a document" data-alt-it="Una cravatta con una spilla della bandiera britannica, il logo della Manchester Metropolitan University e mani che scrivono su un documento" style="width: 100%; height: auto; display: block; border-radius: 16px">
     </div>
   </section>
 
@@ -167,12 +173,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <!-- CONTACT -->
   <section id="contact" style="width: 100%; background: #012169; color: #FFFFFF">
     <div style="max-width: 1120px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 56px">
-      <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
         <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D3EE"><span data-t="contact">Contact</span></div>
         <h2 style="margin: 0; font-size: clamp(34px, 3.8vw, 48px); line-height: 1.12; font-weight: 700; color: #FFFFFF"><span data-t="contact_h2">Ready to start?</span></h2>
         <p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.65; color: #DCE3F5"><span data-t="contact_p">Tell me a little about your level and your goals, and I'll get back to you to arrange your first lesson.</span></p>
       </div>
-      <div style="flex: 1 1 400px; min-width: 0; max-width: 520px; background: #FFFFFF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px; color: #0B1B3D">
+      <img src="teaching.jpg" alt="Oscar teaching in front of a whiteboard that says Learner Autonomy" data-alt-it="Oscar durante una lezione davanti a una lavagna con scritto Learner Autonomy" style="flex: 0 1 300px; width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; display: block">
+      <div style="flex: 1 1 380px; min-width: 0; max-width: 440px; background: #FFFFFF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px; color: #0B1B3D">
         <h3 style="margin: 0; font-size: 24px; font-weight: 700; color: #012169"><span data-t="card_h">Send me a message</span></h3>
         <p style="margin: 0 0 8px; font-size: 16px; line-height: 1.65; color: #3B4A6B"><span data-t="card_p">Email is the quickest way to book your first lesson. You can also message me on Instagram.</span></p>
         <a href="mailto:learnenglishwithoscar1@gmail.com" style="display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 16px; font-weight: 600"><span data-t="email_btn">Email me</span></a>
@@ -196,6 +203,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
   </section>
 
+  <!-- PHOTO -->
+  <section style="width: 100%; background: #FFFFFF">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 56px 32px; display: flex; justify-content: center">
+      <img src="meeting.jpg" alt="Oscar at an institutional meeting" data-alt-it="Oscar a un incontro istituzionale" style="width: 100%; max-width: 768px; height: auto; display: block; border-radius: 16px">
+    </div>
+  </section>
+
   </main>
 
   <!-- FOOTER -->
@@ -214,6 +228,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 (function () {
   var IT = {
  "about": "Chi sono",
+ "about_eyebrow": "L'insegnante",
  "lessons": "Lezioni",
  "how": "Come funziona",
  "book": "Prenota una lezione",
@@ -269,10 +284,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
          desc: 'Lezioni online di inglese amichevoli e strutturate, con Oscar.',
          photo: 'Foto di Oscar', nav: 'Principale'}
   };
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('img[data-alt-it]'));
+  var ALT_EN = imgs.map(function (i) { return i.alt; });
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-t]'));
   var EN = nodes.map(function (n) { return n.textContent; });
   function setLang(l) {
     nodes.forEach(function (n, i) { n.textContent = l === 'it' ? IT[n.getAttribute('data-t')] : EN[i]; });
+    imgs.forEach(function (i, k) { i.alt = l === 'it' ? i.getAttribute('data-alt-it') : ALT_EN[k]; });
     var m = META[l];
     document.documentElement.lang = l;
     document.title = m.title;
